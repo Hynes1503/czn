@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenebria — Card Table</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0d0d1a;
+    background-image: radial-gradient(ellipse at 20% 20%, #1a0a2e 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 80%, #0a1a2e 0%, transparent 60%);
+    color: #e0d8f0;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 40px 24px;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #c89fff, #7eb8ff, #ff8fcb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #7a6e9a;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,159,255,0.15);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  thead tr {
+    background: linear-gradient(90deg, rgba(120,60,200,0.4), rgba(60,100,200,0.4));
+    border-bottom: 2px solid rgba(200,159,255,0.3);
+  }
+
+  thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c89fff;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(200,159,255,0.07);
+    transition: background 0.2s;
+  }
+
+  tbody tr:hover {
+    background: rgba(200,159,255,0.05);
+  }
+
+  /* card rows with name get top border accent */
+  tr.card-main {
+    border-top: 1px solid rgba(200,159,255,0.2);
+  }
+
+  tr.card-main td:first-child {
+    border-left: 3px solid #9b5de5;
+  }
+
+  td {
+    padding: 10px 16px;
+    vertical-align: top;
+    line-height: 1.6;
+    color: #ccc4e0;
+  }
+
+  .card-name {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #e8d8ff;
+    white-space: nowrap;
+  }
+
+  .epi-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .epi-yes {
+    background: rgba(100,220,100,0.15);
+    color: #7dde7d;
+    border: 1px solid rgba(100,220,100,0.3);
+  }
+
+  .epi-no {
+    background: rgba(200,100,100,0.12);
+    color: #cc7777;
+    border: 1px solid rgba(200,100,100,0.25);
+  }
+
+  .epi-label {
+    font-weight: 600;
+    color: #c89fff;
+    font-size: 11px;
+    display: inline-block;
+    min-width: 110px;
+  }
+
+  .epi-row {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(200,159,255,0.1);
+    align-items: baseline;
+  }
+
+  .epi-row:last-child {
+    border-bottom: none;
+  }
+
+  .epi-effect {
+    flex: 1;
+    color: #b8b0d0;
+  }
+
+  .tag {
+    display: inline;
+    background: rgba(126,184,255,0.12);
+    color: #7eb8ff;
+    border-radius: 4px;
+    padding: 0px 5px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .tag-skill { background: rgba(100,220,180,0.12); color: #64dcb4; }
+  .tag-upgrade { background: rgba(255,200,80,0.12); color: #ffc850; }
+  .tag-attack { background: rgba(255,120,120,0.12); color: #ff7878; }
+
+  .highlight { color: #ffd080; font-weight: 600; }
+  .dash { color: #4a4060; }
+
+  .section-header td {
+    background: rgba(120,60,200,0.15);
+    color: #9b7acc;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-top: 1px solid rgba(200,159,255,0.15);
+  }
+</style>
+</head>
+<body>
+
+<h1>Tenebria</h1>
+<div class="subtitle">Chaos Zero Nightmare · Card Reference</div>
+
+<div class="wrapper">
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Default Effect</th>
+      <th>Epiphany</th>
+      <th>Epiphany Effects</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- STARTING CARDS -->
+    <tr class="section-header"><td colspan="4">Starting Cards</td></tr>
+
+    <tr class="card-main">
+      <td class="card-name">Sound Check</td>
+      <td>100% Damage</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Fan Service</td>
+      <td>Heal 100%</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Music, Start!</td>
+      <td>[Unique/Opener] Exhaust tất cả Basic Attack Cards, tạo 2 Rhythm của mỗi đồng minh vào Draw Pile, áp Haste lên Rhythm card của unit này</td>
+      <td><span class="epi-badge epi-yes">✓</span></td>
+      <td>
+        <div class="epi-row"><span class="epi-label">Epi1 (Cost 0)</span><span class="epi-effect">[Unique/Opener] Exhaust tất cả Basic Attack Cards, tạo 2 <span class="highlight">Rhythm: Crescendo</span> của mỗi đồng minh vào Draw Pile, áp Haste lên Rhythm card của unit này</span></div>
+        <div class="epi-row"><span class="epi-label">Epi2 (Cost 0)</span><span class="epi-effect">[Unique/Opener] Exhaust tất cả Basic Attack Cards, tạo 2 <span class="highlight">Rhythm: Crescendo</span> của mỗi đồng minh vào Draw Pile, áp Haste lên Rhythm card của unit này</span></div>
+        <div class="epi-row"><span class="epi-label">Epi3 (Cost 0)</span><span class="epi-effect">[Unique/Opener] Exhaust tất cả Basic Attack Cards, tạo 2 <span class="highlight">Rhythm: Crescendo</span> của mỗi đồng minh vào Draw Pile, áp Haste lên Rhythm card của unit này</span></div>
+        <div class="epi-row"><span class="epi-label">Epi4 (Cost 0)</span><span class="epi-effect">[Unique/Opener] Exhaust tất cả Basic Attack Cards, tạo 2 <span class="highlight">Rhythm: Fermata</span> của mỗi đồng minh vào Draw Pile</span></div>
+        <div class="epi-row"><span class="epi-label">Epi5 (Cost 0)</span><span class="epi-effect">[Unique/Opener] Exhaust tất cả Basic Attack Cards, tạo 1 <span class="highlight">Rhythm: Arpeggio</span> mỗi loại vào Draw Pile</span></div>
+      </td>
+    </tr>
+
+    <!-- EPIPHANY CARDS -->
+    <tr class="section-header"><td colspan="4">Epiphany Cards</td></tr>
+
+    <tr class="card-main">
+      <td class="card-name">Spotlight</td>
+      <td>140% Damage — Move 1 Rhythm Card vào tay, giảm cost của card đó đi 2 cho đến khi kích hoạt</td>
+      <td><span class="epi-badge epi-yes">✓</span></td>
+      <td>
+        <div class="epi-row"><span class="epi-label">Epi1 (Cost 1) <span class="tag tag-attack">Attack</span></span><span class="epi-effect">210% Damage — Move 2 Rhythm card vào tay, giảm cost 1 card đó thêm 2</span></div>
+        <div class="epi-row"><span class="epi-label">Epi2 (Cost 1) <span class="tag tag-upgrade">Upgrade</span></span><span class="epi-effect">Kích hoạt 3 Rhythm card trong lượt → sinh 1 Spotlight trong tay, giảm cost 1 (mỗi lượt 1 lần)</span></div>
+        <div class="epi-row"><span class="epi-label">Epi3 (Cost 2) <span class="tag tag-attack">Attack</span></span><span class="epi-effect">350% Damage — Chọn tối đa 2 Rhythm card move vào tay và kích hoạt core card</span></div>
+        <div class="epi-row"><span class="epi-label">Epi4 (Cost 0) <span class="tag tag-skill">Skill</span></span><span class="epi-effect">Chọn tối đa 3 Rhythm card từ Draw Pile và Graveyard, move lên đầu Draw Pile, rút 1</span></div>
+        <div class="epi-row"><span class="epi-label">Epi5 (Cost 0) <span class="tag tag-attack">Attack</span></span><span class="epi-effect">140% Damage — Rút 2, Exhaust tất cả non-Rhythm card trong tay</span></div>
+      </td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Call & Response</td>
+      <td>[Haste] 200% Damage — Nếu trong tay, coi là Rhythm card — Attunement: Rút 1 Rhythm card</td>
+      <td><span class="epi-badge epi-yes">✓</span></td>
+      <td>
+        <div class="epi-row"><span class="epi-label">Epi1 (Cost 1) <span class="tag tag-attack">Attack</span></span><span class="epi-effect">[Haste] 250% Damage — Coi là Rhythm card — Attunement: Rút 2 Rhythm card</span></div>
+        <div class="epi-row"><span class="epi-label">Epi2 (Cost 2) <span class="tag tag-attack">Attack</span></span><span class="epi-effect">[Haste] 240% × 2 Damage — Nếu trong Draw Pile & tay, kích hoạt khi dùng Rhythm card</span></div>
+        <div class="epi-row"><span class="epi-label">Epi3 (Cost 1) <span class="tag tag-skill">Skill</span></span><span class="epi-effect">Rút 2 Rhythm card — Nếu trong Draw Pile, kích hoạt khi dùng Rhythm card</span></div>
+        <div class="epi-row"><span class="epi-label">Epi4 (Cost 1) <span class="tag tag-attack">Attack</span></span><span class="epi-effect">[Haste] 120% Damage — Khi kích hoạt Rhythm card, đánh thêm 1 lần (tối đa 5)</span></div>
+        <div class="epi-row"><span class="epi-label">Epi5 (Cost 7) <span class="tag tag-attack">Attack</span></span><span class="epi-effect">[Retain/Haste] 700% Damage — Coi là Rhythm card — Khi dùng Rhythm card, giảm cost đi 1 trước khi kích hoạt</span></div>
+      </td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Encore</td>
+      <td>120% Damage — Nếu card cuối là Rhythm card, kích hoạt lại card đó</td>
+      <td><span class="epi-badge epi-yes">✓</span></td>
+      <td>
+        <div class="epi-row"><span class="epi-label">Epi1 (Cost 1) <span class="tag tag-attack">Attack</span></span><span class="epi-effect">120% Damage — Nếu card trước là Rhythm card, kích hoạt thêm 2 lần</span></div>
+        <div class="epi-row"><span class="epi-label">Epi2 (Cost 1) <span class="tag tag-upgrade">Upgrade</span></span><span class="epi-effect">[Unique] Mỗi lần kích hoạt 2 Rhythm card, gây 100% Damage lên địch HP thấp nhất (tối đa 15 lần/lượt)</span></div>
+        <div class="epi-row"><span class="epi-label">Epi3 (Cost 1) <span class="tag tag-skill">Skill</span></span><span class="epi-effect">Giảm cost 3 Rhythm card tiếp theo đi 1, đánh thêm 1 lần</span></div>
+        <div class="epi-row"><span class="epi-label">Epi4 (Cost 3) <span class="tag tag-skill">Skill</span></span><span class="epi-effect">[Unique] Kích hoạt tất cả Rhythm card trong Graveyard</span></div>
+        <div class="epi-row"><span class="epi-label">Epi5 (Cost 0) <span class="tag tag-skill">Skill</span></span><span class="epi-effect">Rút 1 — Nếu là Rhythm card thì +100% Damage và lặp lại (tối đa 2 lần)</span></div>
+      </td>
+    </tr>
+
+    <!-- OTHER CARDS -->
+    <tr class="section-header"><td colspan="4">Other Cards</td></tr>
+
+    <tr class="card-main">
+      <td class="card-name">Photo Time</td>
+      <td>[Unique/Retain] 1 Performance Buzz — Nếu Rhythm card được kích hoạt hoặc move vào tay, tăng Performance Buzz thêm 1 (tối đa 9 lần) · Cost: 1</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Rhythm</td>
+      <td>60% Damage, +30% mỗi Rhythm card — Kích hoạt 1 Rhythm Card từ tay · Cost: 2</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Photo Card</td>
+      <td>[Exhaust/Retain] 2 Ego Points · Cost: 0</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+    <!-- RHYTHM CARDS -->
+    <tr class="section-header"><td colspan="4">Rhythm Cards (Generated)</td></tr>
+
+    <tr class="card-main">
+      <td class="card-name">Rhythm: Arpeggio<br><span style="font-family:Inter;font-size:11px;color:#7a6e9a;font-weight:400">(琶音)</span></td>
+      <td>60% Damage — Kích hoạt 1 Rhythm card cost thấp nhất từ tay · Cost: 0</td>
+      <td><span class="epi-badge epi-yes">✓</span></td>
+      <td>
+        <div class="epi-row"><span class="epi-label">Epi1 (Cost 0)</span><span class="epi-effect">15% Damage — Kích hoạt 1 Rhythm card cost thấp nhất từ tay</span></div>
+        <div class="epi-row"><span class="epi-label">Epi2 (Cost 1)</span><span class="epi-effect">20% Damage — Kích hoạt 2 Rhythm card cost thấp nhất từ tay, giảm cost phát động thêm 1</span></div>
+        <div class="epi-row"><span class="epi-label">Epi3 (Cost 2)</span><span class="epi-effect">40% Damage — Kích hoạt Rhythm card cost cao nhất trong tay</span></div>
+        <div class="epi-row"><span class="epi-label">Epi4 (Cost 3) <span class="tag tag-attack">Haste</span></span><span class="epi-effect">50% Damage — Kích hoạt Rhythm card cost cao nhất từ Draw Pile và Graveyard</span></div>
+        <div class="epi-row"><span class="epi-label">Epi5 (Cost 4) <span class="tag tag-attack">Haste</span></span><span class="epi-effect">80% Damage — Phụ thuộc số lượng Rhythm card trong tay, giảm cost của card này đi 1</span></div>
+        <div class="epi-row"><span class="epi-label">Epi6 (Cost 5) <span class="tag tag-attack">Haste</span></span><span class="epi-effect">90% Damage — Phụ thuộc số Rhythm card đã kích hoạt trong lượt này, giảm cost của card này</span></div>
+      </td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Rhythm: Crescendo<br><span style="font-family:Inter;font-size:11px;color:#7a6e9a;font-weight:400">(漸強)</span></td>
+      <td>[Chain/Retain] 180% Damage, +40% theo Rhythm card đã fill — Giảm cost Rhythm card tiếp theo đi 1 · Cost: 2</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Rhythm: Staccato<br><span style="font-family:Inter;font-size:11px;color:#7a6e9a;font-weight:400">(斷奏)</span></td>
+      <td>80% Damage, +50% mỗi Rhythm card — Nếu card trước là Rhythm card thì cost tăng thêm 1 · Cost: 1</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Rhythm: Fortissimo<br><span style="font-family:Inter;font-size:11px;color:#7a6e9a;font-weight:400">(極強)</span></td>
+      <td>[Chain/Retain] 90% Damage — Kích hoạt 3 Rhythm card liên tiếp: +55% Damage, đánh thêm 1 lần · Cost: 2</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+    <tr class="card-main">
+      <td class="card-name">Rhythm: Fermata<br><span style="font-family:Inter;font-size:11px;color:#7a6e9a;font-weight:400">(延長記號)</span></td>
+      <td>[Haste] Chọn 1 trong 4 Rhythm card từ tay, duy trì 1 lượt — Chuyển tất cả Rhythm card thành card đã chọn, rút thêm 2 · Cost: 1</td>
+      <td><span class="epi-badge epi-no">✗</span></td>
+      <td class="dash">—</td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+</body>
+</html>
